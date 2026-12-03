@@ -1,51 +1,56 @@
 # mechron.ai
 
-Institutional landing page for **Mechron** — a Physical AI company building
-robotics-as-a-service. Static site (no build step), served by GitHub Pages on the
-custom domain `mechron.ai` (see `CNAME`).
+What GitHub Pages serves at `mechron.ai` (see `CNAME`). This repo holds built
+files only. The site source is a Next.js app that lives in a separate project
+(`mechron_site`).
 
-## Structure
-
-```
-index.html        One-page site (nav, hero, problem, model, moat, technology,
-                  applications, vision, contact, footer). All copy is marked with
-                  data-i18n="key" attributes.
-style.css         Light theme + design system (CSS custom properties).
-main.js           Sticky nav, mobile menu, reveal-on-scroll, hero background
-                  (video with animated canvas fallback), i18n loader.
-i18n/en.json      English copy — source of truth, mirrors the inline HTML.
-assets/           Ink (near-black) logo variants for the light theme + hero video.
-```
-
-Light, industrial / blueprint aesthetic (warm paper + ink + a single burnt-orange
-accent). The accent is the `--accent` CSS variable in `style.css` — change it in one
-place, or set it to an ink tone for a fully monochrome look.
-
-## Hero background video
-
-The hero features a cinematic video panel (a dark stage that pops on the light page).
-It currently shows an animated particle fallback. To use your own footage, drop the
-files in:
+## What is here
 
 ```
-assets/hero.mp4     (H.264, required)
-assets/hero.webm    (VP9/AV1, optional but recommended — smaller, served first)
+index.html, 404.html, _next/, *.txt   Static export of the Next.js site (generated)
+brand/ film/ models/                  The site's public assets (generated, copied from public/)
+icon.svg, opengraph-image.jpg         Favicon and social image (generated)
+.nojekyll                             Required: without it Pages drops the _next/ folder
+deck/, deck_en/                       Pitch decks (PT and EN), hand-written HTML, not generated
+icon.png                              Favicon used by both decks (../icon.png). Keep it.
+CNAME                                 Custom domain
 ```
 
-Keep it muted, short and seamlessly loopable. A dark / low-key clip reads best behind
-the headline. `main.js` detects the video automatically, fades it in and stops the
-canvas fallback — no code changes needed.
+Do not edit the generated files by hand. Change the source and export again.
 
-## Adding Portuguese (later)
+## Updating the site
 
-Internationalization is already scaffolded:
+The source is built for a Node server (Vercel). Pages only serves static files,
+so the export needs four changes on top of the source:
 
-1. Create `i18n/pt.json` with the same keys as `i18n/en.json`, translated.
-2. In `index.html`, enable the `PT` button in the footer (remove `disabled`).
+1. `next.config.ts`: add `output: "export"` and `images: { unoptimized: true }`.
+2. `next.config.ts`: remove `cacheComponents` and `partialPrefetching` (they need a server).
+3. `src/app/page.tsx`: drop the `ContactForm` import and its branch. Server Actions
+   do not exist in a static export, so contact always goes to the Formz link.
+4. `src/app/layout.tsx`: add `metadataBase: new URL("https://mechron.ai")` so the
+   social image gets an absolute URL.
 
-The language switch in the footer loads the chosen JSON and overrides every
-`[data-i18n]` element — no HTML changes required. English ships inline so the page
-still works with JavaScript disabled.
+One content change was made on top of `mechron_site` and is not in it. Reapply it,
+or the export brings the old video back:
+
+5. `src/app/page.tsx`, second `Film` card: video id `Kxyozb4YiPU`, title
+   `Mechron demo`, note `T-799 runs a task, then asks how it went.`
+
+Then build. The project needs pnpm 10 (see `packageManager` in `package.json`);
+pnpm 9 fails on its `pnpm-workspace.yaml`. `corepack` picks the right version:
+
+```
+corepack pnpm install --frozen-lockfile
+corepack pnpm build             # writes ./out
+```
+
+Replace everything in this repo except `deck/`, `deck_en/`, `icon.png`, `CNAME`,
+`.nojekyll`, `.gitignore` and this file with the contents of `out/`.
+
+## Publishing
+
+Commit and push to `main`. Pages deploys straight from the branch, no workflow
+and no build on GitHub's side.
 
 ## Local preview
 

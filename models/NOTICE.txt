@@ -1,0 +1,13 @@
+t799.glb
+
+Derived from K-Bot CAD, (c) 2025 K-Scale Labs, licensed under the
+CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S v2).
+Source: https://github.com/kscalelabs/kbot
+CAD:    https://cad.onshape.com/publications/e15cf8edefacbba3009917c0
+
+Modified by Mechron on 2026-12-01: legs and internal electronics removed, meshes
+decimated, joints regrouped, materials and ambient occlusion added
+(see tools/build_model.py). This file is distributed under the same licence,
+WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY,
+SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE.
+Licence text: LICENSE-CERN-OHL-S.txt
