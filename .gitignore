@@ -1,2 +1,18 @@
-dev-*
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files
+.env*
+
+# misc
 .DS_Store
+dev-*
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
